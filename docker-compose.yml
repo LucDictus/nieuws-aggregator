@@ -1,0 +1,45 @@
+# Deploy scaffolding (fase 3). Not yet built as images.
+#   docker compose up --build
+services:
+  backend:
+    build: ./backend
+    environment:
+      APP_ENV: prod
+      # Provide a real secret in production (e.g. via an .env file or secrets).
+      APP_SECRET: ${APP_SECRET:-change-me-in-production}
+      DATABASE_URL: "sqlite:////app/var/data.db"
+      CORS_ALLOW_ORIGIN: "^https?://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?$$"
+      # Self-hosted translation service (free, no key).
+      TRANSLATE_URL: "http://libretranslate:5000"
+    volumes:
+      # Persist the SQLite database across container restarts.
+      - backend-data:/app/var
+    ports:
+      - "8000:8000"
+    depends_on:
+      - libretranslate
+
+  # Free, self-hosted translation. Models are loaded once into a named volume;
+  # LT_LOAD_ONLY limits the download to the languages we actually use.
+  libretranslate:
+    image: libretranslate/libretranslate
+    environment:
+      LT_LOAD_ONLY: "en,nl,it,fr,de,es"
+    volumes:
+      - libretranslate-models:/home/libretranslate/.local
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend-data:
+  libretranslate-models:

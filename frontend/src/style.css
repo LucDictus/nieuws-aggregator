@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/*
+ * Visual identity — quiet, editorial, "exclusive".
+ * One typeface (Instrument Sans), one accent (Signal), used sparingly.
+ * The exact palette below is the ONLY set of colours in the interface.
+ */
+@theme {
+  --color-bone: #e8e4db; /* background */
+  --color-ink: #1b1a17; /* primary text — "not quite black" */
+  --color-stone: #8c8579; /* secondary text */
+  --color-hairline: #d3cdc1; /* thin rules / borders */
+  --color-signal: #3f4a3d; /* the only accent — muted forest green */
+
+  --font-sans:
+    'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: 'kern';
+}
+
+/* Eyebrow: small, uppercase, widely tracked label — used for categories,
+   timestamps and source names. Hierarchy through tracking, not a 2nd font. */
+.eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-stone);
+}

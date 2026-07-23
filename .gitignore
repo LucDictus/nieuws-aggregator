@@ -1,0 +1,8 @@
+# JetBrains IDE
+/.idea/
+
+# Claude Code — local, per-user overrides (project settings.json is committed)
+/.claude/settings.local.json
+
+# OS
+.DS_Store

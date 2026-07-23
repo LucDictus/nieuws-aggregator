@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Voorbeeld Nieuws</title>
+    <link>https://example.com</link>
+    <description>Testfeed</description>
+    <item>
+      <title>Eerste artikel over &amp; techniek</title>
+      <link>https://example.com/artikel-1</link>
+      <description><![CDATA[<p>Een <strong>korte</strong> samenvatting van het artikel.</p>]]></description>
+      <pubDate>Wed, 22 Jul 2026 09:30:00 +0200</pubDate>
+      <media:thumbnail url="https://example.com/img/1.jpg" width="800" height="450"/>
+    </item>
+    <item>
+      <title>Tweede artikel met enclosure</title>
+      <link>https://example.com/artikel-2</link>
+      <description>Platte tekst samenvatting.</description>
+      <pubDate>Mon, 21 Jul 2026 18:00:00 +0200</pubDate>
+      <enclosure url="https://example.com/img/2.jpg" type="image/jpeg" length="12345"/>
+    </item>
+    <item>
+      <title>Derde artikel met img in content</title>
+      <link>https://example.com/artikel-3</link>
+      <content:encoded><![CDATA[<figure><img src="https://example.com/img/3.jpg" alt="foto"/></figure><p>Body tekst.</p>]]></content:encoded>
+      <dc:date>2026-07-20T12:00:00+02:00</dc:date>
+    </item>
+  </channel>
+</rss>
